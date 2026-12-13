@@ -402,6 +402,9 @@ func (hv *HomeView) layoutTopActions(gtx C, th *theme.Theme) D {
 		}),
 		layout.Rigid(func(gtx C) D {
 			if hv.exportBtn.Clicked(gtx) {
+				if previewVisible {
+					hv.previewer.Toggle()
+				}
 				// The export dialog resolves the pinned entry file or the active
 				// document by itself.
 				hv.RequestSwitch(view.Intent{
